@@ -242,6 +242,23 @@ Every skill follows these rules automatically:
 7. The first 30 seconds (or 3 on a Short) is the real algorithm. No intro.
 8. Title caps at 100 chars (sweet spot 40 to 60). Description caps at 5,000, first 150 visible.
 
+**Where the rules live.** Claude Code loads each `skills/<name>/SKILL.md`, not the
+bundle's root `SKILL.md`, so every skill opens by reading
+[`references/voice-rules.md`](references/voice-rules.md) and
+[`references/operating-rules.md`](references/operating-rules.md) itself.
+`python3 evals/plugin_evals.py` runs the skills as an installed plugin with the
+root file removed and checks the rules still apply.
+
+## Your Voice Profile survives updates
+
+A plugin update replaces the bundle's whole folder, so the skills never write
+your filled profile into it. `yt-community-post-writer --mode profile` writes it
+to your memory folder instead: `./youtube-memory/` in your working folder if you
+made one, else the plugin's own data folder (`~/.claude/plugins/data/...`), which
+updates leave alone. Set `YOUTUBE_MEMORY_DIR` in your shell to choose the place.
+A profile you already filled in `references/voice-profile.md` keeps being read
+until the next refresh moves it. Details: [`references/memory.md`](references/memory.md).
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -261,6 +278,8 @@ Every skill follows these rules automatically:
 - [`references/algorithm-heuristics.md`](references/algorithm-heuristics.md) - 2026 YouTube ranking (CTR x retention), timing, and limits
 - [`references/thumbnail-principles.md`](references/thumbnail-principles.md) - the thumbnail design language and the upload flow
 - [`references/voice-rules.md`](references/voice-rules.md) - the canonical voice rules every skill inherits
+- [`references/operating-rules.md`](references/operating-rules.md) - the approval flow, runnable commands for `lib/`, URL shapes, known gotchas
+- [`references/memory.md`](references/memory.md) - where your filled Voice Profile lives, so a plugin update never wipes it
 
 ---
 
@@ -323,6 +342,9 @@ publish("video", draft_text="<description>", target_url="https://studio.youtube.
 | `youtube.com/shorts/ID` | `{video_id, is_short: true, url_type: "short"}` |
 | `youtube.com/@handle` | `{handle, url_type: "channel"}` |
 | `youtube.com/channel/UC...` | `{channel_id, url_type: "channel"}` |
+| `youtube.com/live/ID`, `/embed/ID` | `{video_id, url_type: "video"}` |
+| `youtube.com/@handle` in any script (Arabic, CJK, ...) | `{handle, url_type: "channel"}` |
+| `youtube.com/user/NAME` | `{handle, url_type: "channel"}`, canonical keeps `/user/` |
 
 ```bash
 python lib/url_parser.py "https://www.youtube.com/shorts/abc123XYZ_-"

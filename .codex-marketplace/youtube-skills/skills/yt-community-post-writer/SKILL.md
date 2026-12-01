@@ -9,6 +9,21 @@ The community tab is the channel's between-uploads touchpoint. A good post keeps
 subscribers engaged, seeds comments, and warms the audience for the next video.
 This skill writes those posts and polls.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- The author's memory folder, for `--mode profile`: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first). The sub-skills
+  call these two paths `<bundle root>` and `<CLAUDE_PLUGIN_DATA path>`; outside a
+  Claude Code plugin drop `--plugin-data`. Rules: `../../references/memory.md`.
+
 ## When to use
 
 - User says "write a community post" or "make a poll for my channel"
@@ -66,7 +81,7 @@ limitation of the draft tier. (Videos and Shorts do auto-upload through Publora.
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
 - The first line carries the hook (the community feed truncates long posts).
@@ -93,7 +108,7 @@ rules:
 
 ## Voice profile mode (`--mode profile`)
 
-`yt-community-post-writer --mode profile` builds or updates the user's Voice & Brand Profile at `../../references/voice-profile.md` from 3-6 of their real YouTube posts pasted in (portable, no token) or, if a read token is set, from pulled activity. Once filled, every writing skill in this bundle drafts in the user's voice automatically. See `sub-skills/voice-profile.md`. Triggers: "build my voice profile", "learn my voice".
+`yt-community-post-writer --mode profile` builds or updates the user's Voice & Brand Profile in the author's memory folder (`../../references/memory.md`; never inside the bundle, which an update replaces) from 3-6 of their real YouTube posts pasted in (portable, no token) or, if a read token is set, from pulled activity. Once filled, every writing skill in this bundle drafts in the user's voice automatically. See `sub-skills/voice-profile.md`. Triggers: "build my voice profile", "learn my voice".
 
 ## Optional illustration
 

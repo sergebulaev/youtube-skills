@@ -9,6 +9,16 @@ This skill does not generate an image. It writes the brief a human designer (or
 an image tool) executes, grounded in what actually drives the click in 2026, and
 documents how a custom thumbnail gets attached when you auto-publish.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+
 ## When to use
 
 - User says "what should the thumbnail be for this video"
@@ -78,7 +88,7 @@ one); and you cannot change the thumbnail while the post is `processing`.
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
 - Text overlay is 4 words or fewer, and never repeats the title's words.

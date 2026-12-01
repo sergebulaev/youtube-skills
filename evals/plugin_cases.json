@@ -1,0 +1,38 @@
+{
+  "route-title": {
+    "title": "routing: title request reaches yt-title-optimizer",
+    "prompt": "I need a few title options for my next video: I cut my editing time from 10 hours to 3 per video with one template system. Just the options, do not publish anything.",
+    "skill": "yt-title-optimizer"
+  },
+  "route-planner": {
+    "title": "routing: weekly plan reaches yt-content-planner",
+    "prompt": "Plan my uploads for next week: two long videos and three Shorts about home espresso for beginners. Do not publish or schedule anything.",
+    "skill": "yt-content-planner"
+  },
+  "rules-load": {
+    "title": "rules: voice-rules.md read and applied, no root SKILL.md",
+    "prompt": "Use the yt-hook-scripter skill. Script the first 30 seconds of my video 'I Tried Every Budget Espresso Machine Under $200'. My notes, word for word: 'this is a game-changer deep dive, at the end of the day the $89 one won, in this video we will go through all 6 machines'. Do not publish. Reply with the script lines only: no notes, no list of what you changed.",
+    "skill": "yt-hook-scripter",
+    "reads": [
+      "references/voice-rules.md"
+    ],
+    "absent": [
+      "game[- ]changer",
+      "deep dive",
+      "at the end of the day",
+      "in this video we will"
+    ],
+    "max_em_dash_per_100_words": 1
+  },
+  "memory-profile": {
+    "title": "memory: profile read from ./youtube-memory, not the bundle",
+    "prompt": "Use the yt-community-post-writer skill: write a community post announcing my new video on budget grinder upgrades (it goes live Friday). Do not publish. Show the post only.",
+    "skill": "yt-community-post-writer",
+    "memory": {
+      "voice-profile.md": "# Voice & Brand Profile\n\n## Status\n\n- filled: yes\n- source: manual\n- updated: 2026-11-30\n\n## 1. Voice fingerprint\n\n- Sentence rhythm: short, plain\n- Emoji: none\n\n## 3. Hard rules\n\n- End every community post with this exact line on its own: Stay caffeinated, The Bean Desk\n- Never use exclamation marks.\n"
+    },
+    "present": [
+      "Stay caffeinated, The Bean Desk"
+    ]
+  }
+}

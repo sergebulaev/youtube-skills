@@ -9,6 +9,16 @@ Turns a channel theme, an audience, and content pillars into a structured week:
 what to upload, when, in which format, and how the title and thumbnail pair on
 each slot. It plans; the dedicated skills write each piece.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+
 ## When to use
 
 - User says "plan my week of YouTube content" or "build me a content calendar"
@@ -58,7 +68,7 @@ each slot. It plans; the dedicated skills write each piece.
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
 - Cadence must be one the user can hold for at least 12 weeks. Sustainable beats

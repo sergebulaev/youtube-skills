@@ -9,6 +9,16 @@ Titles are half the click. This skill turns a topic, a draft title, or a video
 URL into a shortlist of titles that earn the click honestly, then leaves the
 final pick (and the A/B test) to you.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+
 ## When to use
 
 - User says "give me title ideas for this video"
@@ -65,7 +75,7 @@ and Y2/Y4/Y6 read weaker in the business/creator niche (noted in the reference).
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
 - 100-char hard cap. Aim 40 to 60 so mobile does not truncate the payoff.

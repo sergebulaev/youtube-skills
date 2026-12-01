@@ -11,6 +11,16 @@ needs it. A viewer clicks through from one video to the channel page in a moment
 of interest. That moment decides whether they subscribe or leave. This skill
 fixes the page so the answer is subscribe.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+
 ## When to use
 
 - User pastes their channel URL or @handle and asks for an audit
@@ -94,7 +104,7 @@ description (use `yt-description-writer`), or the thumbnail overlay (use
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
 - Audit the channel page as **both** a non-subscriber (trailer) and a subscriber
