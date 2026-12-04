@@ -22,6 +22,7 @@ reads the rules it runs on from `references/` itself.
 - **Scripting the first 30 seconds for retention** (or the first 3 seconds of a Short) -> use `yt-hook-scripter`
 - **Briefing a thumbnail** (text overlay, face/emotion, contrast) plus the upload flow -> use `yt-thumbnail-brief`
 - **Writing a community-tab post or poll** -> use `yt-community-post-writer`
+- **Checking a draft against your own rules, building those rules, or learning from what you changed before posting** -> use `yt-community-post-writer` with `--mode judge`, `--mode rubric-setup` or `--mode learn`
 - **Planning a week of uploads** (long-form vs Shorts mix, title/thumbnail pairing) -> use `yt-content-planner`
 - **Repurposing off-platform content** (a blog post, thread, or LinkedIn post) into a YouTube community post or a video brief -> use `yt-repurposer`
 - **Auditing and rewriting the channel page** (banner, trailer, About, playlists, section order) to convert viewers into subscribers -> use `yt-channel-optimizer`
@@ -33,7 +34,8 @@ reads the rules it runs on from `references/` itself.
 |---|---|
 | `references/voice-rules.md` | the voice rules every draft follows |
 | `references/operating-rules.md` | the approval flow, how to run `lib/`, URL shapes, known gotchas |
-| `references/memory.md` | where your Voice Profile lives, so an update never wipes it |
+| `references/memory.md` | where your Voice Profile, rules (**rubric.md**) and approved posts live, so an update never wipes them; which rule wins |
+| `references/source-grounding.md` | `[MY TAKE]` for opinions you did not give, quotes word for word |
 | `references/hook-formulas.md`, `references/algorithm-heuristics.md`, `references/thumbnail-principles.md` | the research the skills draw on |
 
 ## Setup
